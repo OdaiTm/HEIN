@@ -10,7 +10,8 @@ import Foundation
 final class APIService {
     
     let baseURL : String = "https://dummyjson.com/"
-    public let shared = APIService()
+    static let shared = APIService()
+    
     init(){}
     /// if you set the limit to zero, you will get all products
     func getProducts(limit: Int , skip: Int) async throws -> [ProductDTO]{

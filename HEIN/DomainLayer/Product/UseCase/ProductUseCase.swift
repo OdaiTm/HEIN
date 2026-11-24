@@ -62,20 +62,32 @@ struct ProductUseCase {
         }
     }
     
-    func createProduct(newProduct: ProductInput) {
+    func createProduct(newProduct: ProductInput) async throws {
         
-        repository.createProduct(newProduct: newProduct)
+        do{
+           try await repository.createProduct(newProduct: newProduct)
+        }catch{
+            
+        }
     }
     
 
-    func updateProduct(id: Int, with new: ProductInput) {
+    func updateProduct(id: Int, with new: ProductInput) async throws {
         
-        repository.updateProduct(id: id, with: new)
+        do{
+            try await repository.updateProduct(id: id, with: new)
+        }catch{
+            
+        }
     }
     
-    func deleteProduct(id: Int) {
+    func deleteProduct(id: Int) async throws {
         
-        repository.deleteProduct(id: id)
+        do{
+         try   await repository.deleteProduct(id: id)
+        }catch{
+            
+        }
     }
     
     
