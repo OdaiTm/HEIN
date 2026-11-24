@@ -14,6 +14,7 @@ struct Product {
     let price: Double
     let discountPercentage: Double
     let rating: Double
+    let tags: [String]
     let stock: Int
     let brand: String
     let category: ProductCategory

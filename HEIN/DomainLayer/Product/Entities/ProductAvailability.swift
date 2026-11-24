@@ -8,9 +8,9 @@
 import Foundation
 
 
-enum ProductAvailability {
+enum ProductAvailability: String {
     
-    case inStock
-    case lowStock
-    case outOfStock
+    case inStock = "inStock"
+    case lowStock = "lowStock"
+    case outOfStock = "outOfStock"
 }
