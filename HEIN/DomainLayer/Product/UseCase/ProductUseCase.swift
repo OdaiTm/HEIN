@@ -60,16 +60,11 @@ struct ProductUseCase {
         }catch {
             throw error
         }
-        
-        
-        
     }
     
     func createProduct(newProduct: ProductInput) {
         
         repository.createProduct(newProduct: newProduct)
-        
-        
     }
     
 
