@@ -9,9 +9,9 @@ import Foundation
 
 struct ProductUseCase {
     
-    private var repository: ProductRepository
+    private var repository: ProductRepositoryProtocol
     
-    init(repository: ProductRepository) {
+    init(repository: ProductRepositoryProtocol) {
         self.repository = repository
     }
     

@@ -7,7 +7,7 @@
 
 import Foundation
 
-protocol ProductRepository {
+protocol ProductRepositoryProtocol {
     
     func getProduct(id: Int) async throws -> Product
     func getProducts(limit: Int,skip: Int) async throws -> [Product]

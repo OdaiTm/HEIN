@@ -9,9 +9,9 @@ import Foundation
 
 struct CategoryUseCase {
     
-    private var repository: CategoryRepository
+    private var repository: CategoryRepositoryProtocol
     
-    init(repository: CategoryRepository) {
+    init(repository: CategoryRepositoryProtocol) {
         self.repository = repository
     }
     

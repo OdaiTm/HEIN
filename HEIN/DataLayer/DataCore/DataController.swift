@@ -12,7 +12,6 @@ import Combine
 
 class DataController: ObservableObject {
     let container = NSPersistentContainer(name: "ProductDC")
-
     init() {
         container.loadPersistentStores { description, error in
 
