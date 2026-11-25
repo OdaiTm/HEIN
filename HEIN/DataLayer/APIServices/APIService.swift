@@ -29,8 +29,8 @@ final class APIService {
                 throw NetworkError.invalidResponse
             }
             
-            let products : [ProductDTO] = try JSONDecoder().decode([ProductDTO].self, from: data)
-            return products
+            let products : ProductsResponseDTO = try JSONDecoder().decode(ProductsResponseDTO.self, from: data)
+            return products.products
             
         }catch{
             throw NetworkError.notFound
@@ -65,7 +65,9 @@ final class APIService {
     
     func searchProducts(quere: String,limit: Int , skip: Int) async throws -> [ProductDTO] {
 
-        let url = URL(string: "\(baseURL)search?q=\(quere)&limit=\(limit)&skip=\(skip)")
+        let url = URL(
+            string: "\(baseURL)products/search?q=\(quere)&limit=\(limit)&skip=\(skip)"
+        )
         
         do{
             guard let url = url
@@ -78,8 +80,9 @@ final class APIService {
                 throw NetworkError.invalidResponse
             }
             
-            let products : [ProductDTO] = try JSONDecoder().decode([ProductDTO].self, from: data)
-            return products
+            let products : ProductsResponseDTO = try JSONDecoder().decode(ProductsResponseDTO.self, from: data)
+            return products.products
+            
             
         }catch{
             throw NetworkError.notFound
@@ -88,7 +91,9 @@ final class APIService {
     }
     
     func getCategoryList() async throws -> [ProductCategoryDTO] {
-        let url = URL(string: "https://dummyjson.com/products/categories")
+        let url = URL(
+            string: "\(baseURL)products/categories"
+        )
         
         do{
             guard let url = url
@@ -114,7 +119,9 @@ final class APIService {
     
     func getProductsByCategory(category: String)async throws-> [ProductDTO] {
         
-        let url = URL(string: "\(baseURL)products/\(category)")
+        let url = URL(
+            string: "\(baseURL)products/category/\(category)"
+        )
 
         do{
             guard let url = url
@@ -127,8 +134,9 @@ final class APIService {
                 throw NetworkError.invalidResponse
             }
             
-            let products : [ProductDTO] = try JSONDecoder().decode([ProductDTO].self, from: data)
-            return products
+            let products : ProductsResponseDTO = try JSONDecoder().decode(ProductsResponseDTO.self, from: data)
+            return products.products
+            
             
         }catch{
             throw NetworkError.notFound
@@ -137,7 +145,7 @@ final class APIService {
     }
     
     
-    func createNewProduct(newProduct: CreateProductRequestDTO) async throws  -> Bool {
+    func createNewProduct(newProduct: CreateProductRequestDTO) async throws  -> Int {
         guard let url = URL(string: "\(baseURL)products/add") else { throw NetworkError.unknown
         }
         
@@ -154,9 +162,15 @@ final class APIService {
             guard res is HTTPURLResponse else {
                 throw NetworkError.invalidResponse
             }
-            return true
+            
+            let product = try JSONDecoder().decode(
+                        CreateProductResponseDTO.self,
+                        from: data
+                    )
+            
+            return product.id
         }catch{
-            return false
+            return -1
         }
         
     }

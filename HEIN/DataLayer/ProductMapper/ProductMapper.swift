@@ -6,11 +6,16 @@
 //
 
 import Foundation
-import CoreData
+internal import CoreData
 final class ProductMapper {
    static let shared = ProductMapper()
     func toProduct(dto: ProductDTO) -> Product {
-        let product = Product(id: dto.id, title: dto.title, description: dto.description, price: dto.price, discountPercentage: dto.discountPercentage, rating: dto.rating, tags: dto.tags, stock: dto.stock, brand: dto.brand, category: ProductCategory(slug: dto.category, name: dto.category), images: dto.images, thumbnail: dto.thumbnail, reviews:  toReviews(reviews: dto.reviews), dimensions: toProductDimention(dto: dto.dimensions), availability:availability(string: dto.availability) )
+        let product = Product(id: dto.id, title: dto.title, description: dto.description, price: dto.price, discountPercentage: dto.discountPercentage, rating: dto.rating, tags: dto.tags, stock: dto.stock, brand: dto.brand ?? "", category: ProductCategory(slug: dto.category, name: dto.category), images: dto.images, thumbnail: dto.thumbnail, reviews:  toReviews(reviews: dto.reviews), dimensions: toProductDimention(dto: dto.dimensions), availability:availability(string: dto.availability ?? ""),
+            sku: dto.sku ?? "",
+            returnPolicy: dto.returnPolicy ?? "",
+            shippingInformation: dto.shippingInformation ?? "",
+            warrantyInformation: dto.warrantyInformation ?? ""
+        )
     return product
     
     }
@@ -32,7 +37,7 @@ final class ProductMapper {
     func toReviews(reviews: [ReviewDTO]) -> [ProductReview]{
         var pReviews : [ProductReview] = []
         for r in reviews {
-            let pr = ProductReview(rating: r.rating, comment: r.comment, date: Date(), reviewerName: r.reviewerName)
+            let pr = ProductReview(rating: r.rating, comment: r.comment, date: r.date, reviewerName: r.reviewerName)
             pReviews.append(pr)
         }
         return pReviews
@@ -44,7 +49,21 @@ final class ProductMapper {
     func toProductDimention(dto: DimensionsDTO) -> ProductDimensions {
         return ProductDimensions(width: dto.width, height: dto.height, depth: dto.height)
     }
-   
+    
+    func toLocalProductDimentionDC(
+        dto: DimensionsDTO,
+        context: NSManagedObjectContext
+    ) -> LocalDimensionsDC {
+
+        let d = LocalDimensionsDC(context: context)
+
+        d.width = dto.width
+        d.height = dto.height
+        d.depth = dto.depth
+
+        return d
+    }
+    
     func availability(string: String) -> ProductAvailability {
         switch string {
         case "inStock":
@@ -59,20 +78,34 @@ final class ProductMapper {
         
     }
     
-    
-    
-    func toCreateProductRequestDTO(dto: ProductInput ) -> CreateProductRequestDTO {
-        
-        let product = CreateProductRequestDTO(title: dto.title, price: String(dto.price), description: dto.description, category: "", thumbnail: dto.thumbnail)
-        return product
-    }
-    
-    func toUpdateProductRequestDTO(dto: ProductInput ) -> UpdateProductRequestDTO {
-        
-        let product = UpdateProductRequestDTO(title: dto.title, price: String(dto.price), description: dto.description, category: "", thumbnail: dto.thumbnail)
-        return product
+    func toLocalReviewDC(
+        dto: ReviewDTO,
+        context: NSManagedObjectContext
+    ) -> LocalReviewDC {
 
+        let review = LocalReviewDC(context: context)
+
+        review.rating = Int64(dto.rating)
+        review.comment = dto.comment
+        review.date = dto.date
+        review.reviewerName = dto.reviewerName
+        review.reviewerEmail = dto.reviewerEmail
+
+        return review
     }
+//
+//    func toCreateProductRequestDTO(dto: ProductInput ) -> CreateProductRequestDTO {
+//        
+//        let product = CreateProductRequestDTO(title: dto.title ?? "", price: dto.price ?? 0.0, description: dto.description ?? "" , category: dto.category ?? "", thumbnail: dto.thumbnail ?? "")
+//        return product
+//    }
+//    
+//    func toUpdateProductRequestDTO(dto: ProductInput ) -> UpdateProductRequestDTO {
+//        
+//        let product = UpdateProductRequestDTO(title: dto.title, price: dto.price, description: dto.description, category: dto.category, thumbnail: dto.thumbnail)
+//        return product
+//
+//    }
     
     
     
@@ -82,7 +115,6 @@ final class ProductMapper {
        ) -> LocalProductDC {
 
            let entity = LocalProductDC(context: context)
-
            entity.id = Int64(product.id)
            entity.title = product.title
            entity.productDescription = product.description
@@ -95,10 +127,10 @@ final class ProductMapper {
            entity.availability = product.availability.rawValue
            entity.minimumOrderQuantity = 0
            entity.weight = Int64(product.dimensions.width)
-           entity.sku = "product.sku"
-           entity.returnPolicy = "product.returnPolicy"
-           entity.shippingInformation = "product.shippingInformation"
-           entity.warrantyInformation = "product.warrantyInformation"
+           entity.sku = product.sku
+           entity.returnPolicy = product.returnPolicy
+           entity.shippingInformation = product.shippingInformation
+           entity.warrantyInformation = product.warrantyInformation
            entity.thumbnail = product.thumbnail
            entity.images = try? JSONEncoder().encode(product.images)
            entity.tags = try? JSONEncoder().encode(product.tags)
@@ -106,7 +138,7 @@ final class ProductMapper {
            return entity
        }
 
-       // MARK: - Entity to Domain
+      
 
     static func toDomain(_ entity: LocalProductDC) -> Product {
         Product(
@@ -124,9 +156,15 @@ final class ProductMapper {
             thumbnail: entity.thumbnail ?? "",
             reviews: [],
             dimensions: ProductDimensions(width: entity.dimensions!.width, height: entity.dimensions!.height, depth: entity.dimensions!.depth),  
-            availability: shared.availability(string: entity.availability! )
+            availability: shared.availability(string: entity.availability! ),
+            sku: entity.sku ?? "",
+            returnPolicy: entity.returnPolicy ?? "",
+            shippingInformation: entity.shippingInformation ?? "", warrantyInformation: entity.warrantyInformation ?? ""
+            
         )
     }
+    
+    
     
     
 }

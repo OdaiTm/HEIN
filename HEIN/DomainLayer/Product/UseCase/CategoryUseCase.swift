@@ -25,15 +25,5 @@ struct CategoryUseCase {
         }
     }
     
-    
-    func getCategory(slug: String) async throws ->ProductCategory {
-        
-        do{
-            let category = try await repository.getCategory(slug: slug, )
-            return category
-        } catch {
-            throw error
-        }
-    }
-    
+
 }

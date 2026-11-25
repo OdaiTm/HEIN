@@ -8,5 +8,5 @@
 protocol CategoryRepositoryProtocol {
     
     func getCategories() async throws ->[ProductCategory]
-    func getCategory(slug: String) async throws ->ProductCategory
+//    func getCategory(slug: String) async throws ->ProductCategory
 }

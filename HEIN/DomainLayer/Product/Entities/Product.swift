@@ -23,4 +23,8 @@ struct Product {
     let reviews: [ProductReview]
     let dimensions: ProductDimensions
     let availability: ProductAvailability
+    let sku: String
+    let returnPolicy: String
+    let shippingInformation: String
+    let warrantyInformation: String
 }

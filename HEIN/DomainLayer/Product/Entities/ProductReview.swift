@@ -11,6 +11,6 @@ struct ProductReview {
     
     let rating: Int
     let comment: String
-    let date: Date
+    let date: String
     let reviewerName: String
 }

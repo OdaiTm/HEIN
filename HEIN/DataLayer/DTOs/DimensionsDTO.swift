@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct DimensionsDTO: Decodable {
+struct DimensionsDTO: Codable {
     
     let width: Double
     let height: Double

@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct ProductMetaDTO: Decodable {
+struct ProductMetaDTO: Codable {
     
     let createdAt: String
     let updatedAt: String

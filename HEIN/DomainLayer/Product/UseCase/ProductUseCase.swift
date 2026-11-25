@@ -62,7 +62,7 @@ struct ProductUseCase {
         }
     }
     
-    func createProduct(newProduct: ProductInput) async throws {
+    func createProduct(newProduct: CreateProductRequestDTO) async throws {
         
         do{
            try await repository.createProduct(newProduct: newProduct)
@@ -72,7 +72,7 @@ struct ProductUseCase {
     }
     
 
-    func updateProduct(id: Int, with new: ProductInput) async throws {
+    func updateProduct(id: Int, with new: UpdateProductRequestDTO) async throws {
         
         do{
             try await repository.updateProduct(id: id, with: new)
@@ -89,9 +89,5 @@ struct ProductUseCase {
             
         }
     }
-    
-    
-    
-    
     
 }

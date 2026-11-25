@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct ProductCategoryDTO: Decodable {
+struct ProductCategoryDTO: Codable {
     
     let slug: String
     let name: String
