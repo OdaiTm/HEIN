@@ -34,7 +34,7 @@ struct UserUseCase {
         }
     }
     
-    func refreshAuthSession(refreshToken: String) async throws ->User {
+    func refreshAuthSession(refreshToken: String) async throws ->RefreshTokenDto {
         do{
             let user =  try await userRepository.refreshAuthSession(refreshToken: refreshToken)
             return user
