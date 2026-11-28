@@ -8,6 +8,9 @@
 import SwiftUI
 
 struct SignIn: View {
+    @Environment(Di.self) var di
+    @Binding var path: NavigationPath
+
     var body: some View {
         @State var username: String = ""
         @State var password: String = ""
@@ -60,11 +63,23 @@ struct SignIn: View {
                         RoundedRectangle(cornerRadius: 10).stroke(Color(red: 0.659, green: 0.659, blue: 0.663))
                     }
                    Button("Forgot Password?"){
-                       
+                       path = NavigationPath()
+                        path.append("FprgotPassword")
                    }.foregroundStyle(.red).font(.system(size: 20))
                }.frame(maxWidth: .infinity)
                 Spacer(minLength: 76)
                 Button {
+                    Task{
+                      let isLoged =  await try di.userUseCase.login(username: username, password: password)
+                        if !isLoged.firstName.isEmpty
+                            {
+                            di.user = isLoged
+                                    path = NavigationPath()
+                                     path.append("Home")
+                            }
+                        
+                    }
+
                 } label: {
                     HStack {
                         Text("Login")
@@ -94,7 +109,7 @@ struct SignIn: View {
                     HStack{
                         Text("Create An Account").foregroundStyle(.gray).font(.system(size:12))
                         NavigationLink{
-                            SignUp().navigationBarBackButtonHidden(true)
+                            SignUp(path: $path).navigationBarBackButtonHidden(true)
                         }
                         label: {
                             Text("Sign Up").underline(true,color: Color(red: 248/255, green: 55/255, blue: 88/255)).foregroundStyle(Color(red: 248/255, green: 55/255, blue: 88/255))
@@ -113,9 +128,9 @@ struct SignIn: View {
     }
 }
 
-#Preview {
-    SignIn()
-}
+//#Preview {
+//    SignIn()
+//}
 
 
 fileprivate func continueWith(_ string : String)-> some View {

@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct SignUp: View {
+    @Binding var path: NavigationPath
     var body: some View {
         @State var username: String = ""
         @State var password: String = ""
@@ -112,7 +113,7 @@ struct SignUp: View {
                     HStack{
                         Text("I Already Have an Acount").foregroundStyle(.gray).font(.system(size:12))
                         NavigationLink{
-                            SignIn().navigationBarBackButtonHidden(true)
+                            SignIn(path: $path).navigationBarBackButtonHidden(true)
                         }
                         label: {
                             Text("Login").underline(true,color: Color(red: 248/255, green: 55/255, blue: 88/255)).foregroundStyle(Color(red: 248/255, green: 55/255, blue: 88/255))
@@ -130,10 +131,10 @@ struct SignUp: View {
 
     }
 }
-
-#Preview {
-    SignUp()
-}
+//
+//#Preview {
+//    SignUp()
+//}
 
 
 fileprivate func continueWith(_ string : String)-> some View {

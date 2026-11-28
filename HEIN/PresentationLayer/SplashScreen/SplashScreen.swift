@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct SplashScreen: View {
+    @Binding var path: NavigationPath
+
     @State private var navigateToHome = false
 
     var body: some View {
@@ -29,7 +31,7 @@ struct SplashScreen: View {
         
         
         .navigationDestination(isPresented: $navigateToHome) {
-            SplashInfo()
+            SplashInfo(path: $path)
         }
     }
     
@@ -37,6 +39,6 @@ struct SplashScreen: View {
 }
 
 #Preview {
-    SplashScreen()
+
 }
 

@@ -6,15 +6,18 @@
 //
 
 import Foundation
-
-class Di {
+import Combine
+class Di: Observable {
     private  let apiService: APIService
     private  let dataController: DataController
     private  let productRepository: ProductRepository
     private  let categoryRepository: CategoryRepository
     let productUseCase: ProductUseCase
     let categoryUseCase: CategoryUseCase 
-    
+    let uApiServiice: UserAPIServices
+    let userRepository: UserRepository
+    let userUseCase: UserUseCase
+    var user: User?
     init() {
         self.apiService = APIService.shared
         self.dataController = DataController()
@@ -22,6 +25,9 @@ class Di {
         self.categoryRepository = CategoryRepository(apiService: apiService, dataController: dataController)
         self.productUseCase = ProductUseCase(repository: productRepository)
         self.categoryUseCase = CategoryUseCase(repository: categoryRepository)
+        uApiServiice = UserAPIServices()
+        userRepository = UserRepository(apiServics: uApiServiice)
+        userUseCase = UserUseCase(userRepository: userRepository)
     }
     
 }

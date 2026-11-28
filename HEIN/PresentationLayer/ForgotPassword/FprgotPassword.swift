@@ -9,7 +9,8 @@ import SwiftUI
 struct FprgotPassword: View {
     var body: some View {
         @State var username: String = ""
-      
+        @Environment(Di.self) var di
+
     
         @FocusState  var isEmailFocused: Bool
         ScrollView{
@@ -45,6 +46,7 @@ struct FprgotPassword: View {
                 }.frame(width: 282, height: 48).padding(.leading,32)
                 Spacer(minLength: 38)
                 Button {
+                    // the api did not provide this function
                 } label: {
                     HStack {
                         Text("Submit")

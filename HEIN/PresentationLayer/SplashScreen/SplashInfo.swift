@@ -9,6 +9,8 @@ import SwiftUI
 
 struct SplashInfo: View {
     @State var step: steps = .one
+    @Binding var path: NavigationPath
+
     var body: some View {
 NavigationStack{
 
@@ -24,7 +26,7 @@ NavigationStack{
                     
                     Spacer()
                     NavigationLink{
-                        SignIn().navigationBarBackButtonHidden(true)
+                        SignIn(path: $path).navigationBarBackButtonHidden(true)
                     }label: {
                         Text("Skip").font(.system(size: 18)).fontWeight(.bold)
                     }
@@ -60,7 +62,7 @@ NavigationStack{
                     }
                     if step == .three {
                         NavigationLink {
-                            SignIn().navigationBarBackButtonHidden(true)
+                            SignIn( path: $path).navigationBarBackButtonHidden(true)
                         }label: {
                             Text("Get Started").bold().font(.system(size: 15))
                                 .fontWeight(.bold).foregroundStyle(Color(red: 248/255, green: 55/255, blue: 88/255))
@@ -78,9 +80,9 @@ NavigationStack{
     
 }
 
-#Preview {
-    SplashInfo()
-}
+//#Preview {
+//    SplashInfo()
+//}
 
 struct PageControl: View {
     var step: steps = .one

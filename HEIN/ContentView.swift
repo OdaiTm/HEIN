@@ -8,10 +8,12 @@
 import SwiftUI
 
 struct ContentView: View {
+    @Binding var path: NavigationPath
     var body: some View {
         VStack {
             NavigationStack{
-                SplashScreen()
+//                SplashScreen(path: $path)
+                Home()
             }.navigationBarBackButtonHidden(false)
         }
         .padding()
@@ -19,5 +21,5 @@ struct ContentView: View {
 }
 
 #Preview {
-    ContentView()
+//    ContentView()
 }
