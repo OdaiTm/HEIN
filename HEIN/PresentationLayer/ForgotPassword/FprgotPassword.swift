@@ -9,7 +9,7 @@ import SwiftUI
 struct FprgotPassword: View {
     var body: some View {
         @State var username: String = ""
-        @Environment(Di.self) var di
+        @EnvironmentObject var di: Di
 
     
         @FocusState  var isEmailFocused: Bool

@@ -7,7 +7,7 @@
 
 import Foundation
 import Combine
-class Di: Observable {
+class Di: ObservableObject {
     private  let apiService: APIService
     private  let dataController: DataController
     private  let productRepository: ProductRepository
@@ -19,7 +19,7 @@ class Di: Observable {
     let userUseCase: UserUseCase
     var user: User?
     init() {
-        self.apiService = APIService.shared
+        self.apiService = APIService()
         self.dataController = DataController()
         self.productRepository = ProductRepository(apiService: apiService, dataController: dataController)
         self.categoryRepository = CategoryRepository(apiService: apiService, dataController: dataController)

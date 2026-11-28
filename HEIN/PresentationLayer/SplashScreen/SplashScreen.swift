@@ -9,6 +9,7 @@ import SwiftUI
 
 struct SplashScreen: View {
     @Binding var path: NavigationPath
+    @EnvironmentObject var di: Di
 
     @State private var navigateToHome = false
 

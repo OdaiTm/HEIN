@@ -10,6 +10,7 @@ import SwiftUI
 struct SplashInfo: View {
     @State var step: steps = .one
     @Binding var path: NavigationPath
+    @EnvironmentObject var di: Di
 
     var body: some View {
 NavigationStack{

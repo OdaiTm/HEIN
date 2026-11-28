@@ -9,11 +9,12 @@ import SwiftUI
 
 struct ContentView: View {
     @Binding var path: NavigationPath
+
     var body: some View {
         VStack {
             NavigationStack{
-//                SplashScreen(path: $path)
-                Home()
+                SplashScreen(path: $path)
+//                Home()
             }.navigationBarBackButtonHidden(false)
         }
         .padding()

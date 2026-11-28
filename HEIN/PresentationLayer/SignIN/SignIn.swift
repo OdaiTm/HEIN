@@ -8,14 +8,14 @@
 import SwiftUI
 
 struct SignIn: View {
-    @Environment(Di.self) var di
+    @EnvironmentObject var di: Di 
     @Binding var path: NavigationPath
-
+    @State var username: String = ""
+    @State var password: String = ""
+    @State var isShown: Bool = false
+    @FocusState  var isEmailFocused: Bool
     var body: some View {
-        @State var username: String = ""
-        @State var password: String = ""
-        @State var isShown: Bool = false
-        @FocusState  var isEmailFocused: Bool
+     
         ScrollView{
             VStack(alignment: .leading,spacing: 0){
                 
@@ -49,7 +49,7 @@ struct SignIn: View {
                 
                 VStack(alignment: .trailing){ HStack{
                     Image("Lock")
-                    TextField("Password", text: $username).keyboardType(.emailAddress).focused($isEmailFocused)
+                    TextField("Password", text: $password).keyboardType(.emailAddress).focused($isEmailFocused)
                     Button{
                         isShown.toggle()
                     }

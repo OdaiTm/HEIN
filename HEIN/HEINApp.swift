@@ -16,7 +16,7 @@ struct HEINApp: App {
         WindowGroup {
             NavigationStack(path: $path) {
 
-                ContentView(path: $path).environment(di)
+                ContentView(path: $path).environmentObject(di)
                     .navigationDestination(for: String.self) { screen in
 
                         switch screen {

@@ -12,7 +12,6 @@ struct ProductCard: View {
     var body: some View {
         
         
-        
         VStack{
             AsyncImage(url: URL(string: product.thumbnail)) { image in
                 image
@@ -27,8 +26,6 @@ struct ProductCard: View {
             Text(product.title).font(.system(size: 20, weight: Font.Weight.black)).frame(width: 151, height: 20)
             Text(product.description).font(.system(size: 10)).fontWeight(.light).frame(width: 148 ,height:  32)
             Text("\(product.price)").font(.system(size: 20, weight: Font.Weight.black)).frame(width: 66, height: 15)
-            
-            
         }
         
         
