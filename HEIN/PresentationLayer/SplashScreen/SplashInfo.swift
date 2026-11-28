@@ -13,7 +13,6 @@ struct SplashInfo: View {
     @EnvironmentObject var di: Di
 
     var body: some View {
-NavigationStack{
 
             VStack(alignment: .center){
                 
@@ -75,7 +74,7 @@ NavigationStack{
            
             }.toolbarVisibility(.visible, for: .statusBar).navigationBarTitleDisplayMode(.inline).navigationBarBackButtonHidden(true)
 
-}
+
 
     }
     

@@ -17,7 +17,7 @@ class Di: ObservableObject {
     let uApiServiice: UserAPIServices
     let userRepository: UserRepository
     let userUseCase: UserUseCase
-    var user: User?
+    var user: User
     init() {
         self.apiService = APIService()
         self.dataController = DataController()
@@ -28,6 +28,7 @@ class Di: ObservableObject {
         uApiServiice = UserAPIServices()
         userRepository = UserRepository(apiServics: uApiServiice)
         userUseCase = UserUseCase(userRepository: userRepository)
+        user = User(id: 1, username: "", email: "", firstName: "", gender: "", image: "", accessToken: "", refreshToken: "")
     }
     
 }

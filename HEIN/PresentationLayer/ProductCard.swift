@@ -25,7 +25,7 @@ struct ProductCard: View {
             .padding(.bottom, 10)
             Text(product.title).font(.system(size: 20, weight: Font.Weight.black)).frame(width: 151, height: 20)
             Text(product.description).font(.system(size: 10)).fontWeight(.light).frame(width: 148 ,height:  32)
-            Text("\(product.price)").font(.system(size: 20, weight: Font.Weight.black)).frame(width: 66, height: 15)
+            Text("\(product.price)").font(.system(size: 15, weight: Font.Weight.black)).frame(width: 66, height: 15)
         }
         
         

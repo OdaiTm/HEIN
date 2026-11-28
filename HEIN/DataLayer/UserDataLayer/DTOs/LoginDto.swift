@@ -6,7 +6,7 @@
 //
 
 import Foundation
-struct LoginDto: Codable {
+struct LoginDto: Encodable {
     let username: String
-    let email: String
+    let password: String
 }

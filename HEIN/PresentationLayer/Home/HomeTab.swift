@@ -39,7 +39,6 @@ struct HomeTab: View {
                                                 lineWidth: 1
                                             )
                                     }
-
                                 Text(cat.name)
                                     .font(.system(size: 12, weight: .medium))
                                     .foregroundStyle(Color(red: 0.20, green: 0.20, blue: 0.20))

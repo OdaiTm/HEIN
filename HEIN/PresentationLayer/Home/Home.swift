@@ -37,7 +37,7 @@ struct Home: View {
 
                 Spacer()
 
-                AsyncImage(url: URL(string: di.user?.image ?? "")) { image in
+                AsyncImage(url: URL(string: di.user.image)) { image in
                     image.resizable().scaledToFill()
                 } placeholder: {
                     Circle()
@@ -122,15 +122,15 @@ struct Home: View {
             .frame(height: 40)
             switch bottomBarState {
             case .home:
-                HomeTab()
+                HomeTab().navigationBarBackButtonHidden(true)
             case .wishlist:
-                Wishlist()
+                Wishlist().navigationBarBackButtonHidden(true)
             case .store:
-                HomeTab()
+                HomeTab().navigationBarBackButtonHidden(true)
             case .search:
-                HomeTab()
+                HomeTab().navigationBarBackButtonHidden(true)
             case .settings:
-                HomeTab()
+                HomeTab().navigationBarBackButtonHidden(true)
             }
             
             HStack {

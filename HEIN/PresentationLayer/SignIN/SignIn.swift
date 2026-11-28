@@ -70,13 +70,15 @@ struct SignIn: View {
                 Spacer(minLength: 76)
                 Button {
                     Task{
-                      let isLoged =  await try di.userUseCase.login(username: username, password: password)
-                        if !isLoged.firstName.isEmpty
-                            {
-                            di.user = isLoged
-                                    path = NavigationPath()
-                                     path.append("Home")
-                            }
+                        if !(username.isEmpty && password.isEmpty) {
+                          let isLoged =  await try di.userUseCase.login(username: username, password: password)
+                            if !isLoged.firstName.isEmpty
+                                {
+                                di.user = isLoged
+                                        path = NavigationPath()
+                                         path.append("Home")
+                                }
+                      }
                         
                     }
 

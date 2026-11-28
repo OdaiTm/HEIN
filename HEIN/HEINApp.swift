@@ -1,44 +1,39 @@
-//
-//  HEINApp.swift
-//  HEIN
-//
-//  Created by Odai Tmrawe on 24/11/2026.
-//
 import SwiftUI
 
 @main
 struct HEINApp: App {
 
     @State private var path = NavigationPath()
-    @State var di: Di = Di()
+    @StateObject private var di = Di()
 
     var body: some Scene {
         WindowGroup {
             NavigationStack(path: $path) {
 
-                ContentView(path: $path).environmentObject(di)
+                ContentView(path: $path)
+
                     .navigationDestination(for: String.self) { screen in
 
                         switch screen {
 
                         case "FprgotPassword":
-                            FprgotPassword()
+                            FprgotPassword().navigationBarBackButtonHidden(true)
 
                         case "SignIn":
-                            SignIn(path: $path)
+                            SignIn(path: $path).navigationBarBackButtonHidden(true)
 
                         case "SignUp":
-                            SignUp(path: $path)
+                            SignUp(path: $path).navigationBarBackButtonHidden(true)
 
                         case "Home":
-                            Home(/*path: $path*/)
+                            Home().navigationBarBackButtonHidden(true)
 
                         default:
-                            SignIn(path: $path)
+                            SignIn(path: $path).navigationBarBackButtonHidden(true)
                         }
                     }
             }
-           
+            .environmentObject(di)
         }
     }
 }

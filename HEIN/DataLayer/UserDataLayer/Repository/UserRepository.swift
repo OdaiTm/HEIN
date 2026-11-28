@@ -20,7 +20,7 @@ class UserRepository: UserRepositoryProtocol {
     func login(username: String, password: String) async throws -> User {
         do {
             let u = try await apiServics.login(
-                user: LoginDto(username: username, email: password)
+                user: LoginDto(username: username, password: password)
             )
 
             let user = User(
