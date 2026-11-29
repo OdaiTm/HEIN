@@ -14,8 +14,8 @@ class Di: ObservableObject {
     private  let categoryRepository: CategoryRepository
     let productUseCase: ProductUseCase
     let categoryUseCase: CategoryUseCase 
-    let uApiServiice: UserAPIServices
-    let userRepository: UserRepository
+    private  let uApiServiice: UserAPIServices
+    private let userRepository: UserRepository
     let userUseCase: UserUseCase
     var user: User
     init() {

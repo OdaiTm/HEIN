@@ -25,6 +25,24 @@ struct UserUseCase {
 
     }
     
+    func getCurrentLogedInUser()async throws ->User {
+        
+        do{
+            let at = try getSavedAccessToken()
+            guard let at = at
+                    else {
+                throw NetworkError.notFound
+            }
+            let user = try await getCurrentUser(accsessToken: at)
+            return user
+            
+        }catch{
+            throw error
+        }
+
+    }
+    
+    
     func getCurrentUser(accsessToken: String) async throws ->User {
         do{
             let user =  try await userRepository.getCurrentUser(accsessToken: accsessToken)
@@ -42,6 +60,44 @@ struct UserUseCase {
             throw error
         }
     }
+    
+    
+    
+    
+    
+    func getSavedAccessToken() throws -> String?{
+        do{
+           let st = try userRepository.getSavedAccessToken()
+            return st
+        }catch {
+            throw error
+        }
+    }
+
+    func getSavedRefreshToken() throws -> String?{
+        do{
+            let srt = try   userRepository.getSavedRefreshToken()
+            return srt
+        }catch{
+            throw error
+
+        }
+    }
+
+    func logout() throws{
+        do{
+           try userRepository.logout()
+        }catch{
+            throw error
+
+        }
+    }
+    
+    
+    
+    
+    
+    
     
     
 }

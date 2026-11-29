@@ -37,18 +37,23 @@ struct Home: View {
 
                 Spacer()
 
-                AsyncImage(url: URL(string: di.user.image)) { image in
-                    image.resizable().scaledToFill()
-                } placeholder: {
-                    Circle()
-                        .fill(Color(red: 0.871, green: 0.859, blue: 0.859))
-                        .overlay {
-                            Image(systemName: "person.fill")
-                                .foregroundStyle(.secondary)
-                        }
+                NavigationLink{
+                    Profile()
                 }
-                .frame(width: 40, height: 40)
-                .clipShape(Circle())
+                label:{
+                    AsyncImage(url: URL(string: di.user.image)) { image in
+                        image.resizable().scaledToFill()
+                    } placeholder: {
+                        Circle()
+                            .fill(Color(red: 0.871, green: 0.859, blue: 0.859))
+                            .overlay {
+                                Image(systemName: "person.fill")
+                                    .foregroundStyle(.secondary)
+                            }
+                    }
+                    .frame(width: 40, height: 40)
+                    .clipShape(Circle())
+                }
 
             }
             .padding(.horizontal, 16)
@@ -118,7 +123,7 @@ struct Home: View {
                     }
                 }
             }
-//            .padding(.horizontal, 16)
+            .padding(.horizontal, 16)
             .frame(height: 40)
             
             switch bottomBarState {
@@ -181,7 +186,7 @@ struct Home: View {
             .font(.system(size: 12, weight: .medium))
             .foregroundStyle(.secondary)
             .buttonStyle(.plain)
-//            .padding(.horizontal, 12)
+            .padding(.horizontal, 12)
             .padding(.top, 16)
             
         }

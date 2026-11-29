@@ -24,27 +24,34 @@ struct HomeTab: View {
                     HStack() {
 
                         ForEach(cats, id: \.name) { cat in
-
-                            VStack() {
-
-                                Image("Rectangle")
-                                    .resizable()
-                                    .scaledToFill()
-                                    .frame(width: 60, height: 60)
-                                    .clipShape(Circle())
-                                    .overlay {
-                                        Circle()
-                                            .stroke(
-                                                Color(uiColor: .separator).opacity(0.5),
-                                                lineWidth: 1
-                                            )
-                                    }
-                                Text(cat.name)
-                                    .font(.system(size: 12, weight: .medium))
-                                    .foregroundStyle(.primary)
-                                    .lineLimit(1)
+                            NavigationLink{
+                                CategoryView(slug: cat.slug, limit: 1000, skip: 0)
                             }
-                            .frame(width: 65, height: 80).animation(.bouncy)
+                            label:{
+
+                                VStack() {
+
+                                    Image("Rectangle")
+                                        .resizable()
+                                        .scaledToFill()
+                                        .frame(width: 60, height: 60)
+                                        .clipShape(Circle())
+                                        .overlay {
+                                            Circle()
+                                                .stroke(
+                                                    Color(uiColor: .separator).opacity(0.5),
+                                                    lineWidth: 1
+                                                )
+                                        }
+                                    Text(cat.name)
+                                        .font(.system(size: 12, weight: .medium))
+                                        .foregroundStyle(.primary)
+                                        .lineLimit(1)
+                                }
+                                .frame(width: 65, height: 80).animation(.bouncy)
+}
+                                
+                            
                         }
                     }
                     

@@ -57,8 +57,8 @@ class UserRepository: UserRepositoryProtocol {
                 firstName: u.firstName!,
                 gender: u.gender!,
                 image: u.image!,
-                accessToken: u.accessToken!,
-                refreshToken: u.refreshToken!
+                accessToken: accsessToken,
+                refreshToken: accsessToken
             )
 
         } catch {

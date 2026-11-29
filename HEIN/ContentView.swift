@@ -12,8 +12,8 @@ struct ContentView: View {
 
     var body: some View {
         VStack {
-//                SplashScreen(path: $path).navigationBarBackButtonHidden(false)
-                Home().navigationBarBackButtonHidden(false)
+                SplashScreen(path: $path).navigationBarBackButtonHidden(false)
+//                Home().navigationBarBackButtonHidden(false)
 
         }
         .padding()
