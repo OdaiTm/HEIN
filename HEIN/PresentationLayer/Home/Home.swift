@@ -25,7 +25,7 @@ struct Home: View {
                 } label: {
                     Image(systemName: "line.3.horizontal")
                         .font(.system(size: 20))
-                        .foregroundStyle(Color(red: 0.20, green: 0.20, blue: 0.20))
+                        .foregroundStyle(.primary)
                 }
 
                 Spacer()
@@ -44,7 +44,7 @@ struct Home: View {
                         .fill(Color(red: 0.871, green: 0.859, blue: 0.859))
                         .overlay {
                             Image(systemName: "person.fill")
-                                .foregroundStyle(.gray)
+                                .foregroundStyle(.secondary)
                         }
                 }
                 .frame(width: 40, height: 40)
@@ -58,18 +58,18 @@ struct Home: View {
             HStack {
 
                 Image(systemName: "magnifyingglass")
-                    .foregroundStyle(.gray)
+                    .foregroundStyle(.secondary)
 
                 TextField("Search any Product..", text: $search)
                     .font(.system(size: 14))
 
                 Image(systemName: "microphone")
-                    .foregroundStyle(.gray)
+                    .foregroundStyle(.secondary)
 
             }
             .padding(.horizontal, 12)
             .frame(width: 343, height: 44)
-            .background(.white)
+            .background(Color(uiColor: .secondarySystemBackground))
             .clipShape(RoundedRectangle(cornerRadius: 10))
             .overlay {
                 RoundedRectangle(cornerRadius: 10)
@@ -78,14 +78,14 @@ struct Home: View {
                         lineWidth: 1
                     )
             }
-            .shadow(color: .black.opacity(0.03), radius: 5, y: 2)
+            .shadow(color: .primary.opacity(0.03), radius: 5, y: 2)
 
             Spacer(minLength: 16)
             HStack {
 
                 Text("All Featured")
                     .font(.system(size: 18, weight: .bold))
-                    .foregroundStyle(Color(red: 0.20, green: 0.20, blue: 0.20))
+                    .foregroundStyle(.primary)
 
                 Spacer()
 
@@ -94,32 +94,33 @@ struct Home: View {
                     Button {
                     } label: {
                         HStack(spacing: 5) {
-                            Text("Sort")
+                            Text("Sort").foregroundStyle(.primary)
                             Image(systemName: "arrow.up.arrow.down")
                         }
                         .font(.system(size: 12))
-                        .foregroundStyle(.black)
+                        .foregroundStyle(.primary)
                         .padding(8)
-                        .background(.white)
+                        .background(Color(uiColor: .secondarySystemBackground))
                         .clipShape(RoundedRectangle(cornerRadius: 6))
                     }
 
                     Button {
                     } label: {
                         HStack(spacing: 5) {
-                            Text("Filter")
+                            Text("Filter").foregroundStyle(.primary)
                             Image(systemName: "slider.horizontal.3")
                         }
                         .font(.system(size: 12))
-                        .foregroundStyle(.black)
+                        .foregroundStyle(.primary)
                         .padding(8)
-                        .background(.white)
+                        .background(Color(uiColor: .secondarySystemBackground))
                         .clipShape(RoundedRectangle(cornerRadius: 6))
                     }
                 }
             }
-            .padding(.horizontal, 16)
+//            .padding(.horizontal, 16)
             .frame(height: 40)
+            
             switch bottomBarState {
             case .home:
                 HomeTab().navigationBarBackButtonHidden(true)
@@ -178,13 +179,14 @@ struct Home: View {
                 }.frame(width: 53 , height: 56)
             }
             .font(.system(size: 12, weight: .medium))
-            .foregroundStyle(.gray)
+            .foregroundStyle(.secondary)
             .buttonStyle(.plain)
-            .padding(.horizontal, 12)
+//            .padding(.horizontal, 12)
             .padding(.top, 16)
             
         }
-        .background(Color(red: 0.992, green: 0.992, blue: 0.992)).frame(maxWidth: .infinity)
+        .background(Color(uiColor: .systemBackground))
+        .frame(maxWidth: .infinity)
     }
     
     

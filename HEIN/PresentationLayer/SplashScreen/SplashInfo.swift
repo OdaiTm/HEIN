@@ -18,7 +18,7 @@ struct SplashInfo: View {
                 
                 HStack{
                     HStack(spacing: 0) {
-                        Text("\(step.rawValue)").font(.system(size: 18)).foregroundStyle(.black)
+                        Text("\(step.rawValue)").font(.system(size: 18)).foregroundStyle(.primary).bold()
                         Text("/3")
                             .font(.system(size: 18))
                             .fontWeight(.bold).foregroundStyle(.gray)
@@ -29,7 +29,7 @@ struct SplashInfo: View {
                         SignIn(path: $path).navigationBarBackButtonHidden(true)
                     }label: {
                         Text("Skip").font(.system(size: 18)).fontWeight(.bold)
-                    }
+                    }.foregroundStyle(.primary)
                 }.frame(width: 341, height: 22)
                 Spacer(minLength: 77)
                 Image(step.content[0]).frame(width: 300,height: 300).animation(.interactiveSpring)
@@ -70,8 +70,6 @@ struct SplashInfo: View {
                         
                     }
                 }.padding(.horizontal)
-            }.foregroundStyle(.black).toolbar{
-           
             }.toolbarVisibility(.visible, for: .statusBar).navigationBarTitleDisplayMode(.inline).navigationBarBackButtonHidden(true)
 
 

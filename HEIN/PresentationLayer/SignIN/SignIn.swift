@@ -21,7 +21,7 @@ struct SignIn: View {
                 
                 Spacer(minLength: 63)
                 Text("Welcome\nBack!")
-                    .foregroundStyle(.black)
+                    .foregroundStyle(.primary)
                     .font(.system(size: 36))
                     .bold()
                     .lineLimit(2)
@@ -37,7 +37,7 @@ struct SignIn: View {
                 
             .padding()
             .frame(width: 317, height: 55)
-            .background(Color(red: 243/255, green: 243/255, blue: 243/255))
+            .background(Color(uiColor: .secondarySystemBackground))
             .clipShape(RoundedRectangle(cornerRadius: 10))
             .overlay{
                 
@@ -58,7 +58,7 @@ struct SignIn: View {
                     }
                 }.padding()
                         .frame(width: 317, height: 55)
-                        .background(Color(red: 243/255, green: 243/255, blue: 243/255)).clipShape(RoundedRectangle(cornerRadius: 10))
+                        .background(Color(uiColor: .secondarySystemBackground)).clipShape(RoundedRectangle(cornerRadius: 10))
                         .overlay{
                         RoundedRectangle(cornerRadius: 10).stroke(Color(red: 0.659, green: 0.659, blue: 0.663))
                     }
@@ -98,7 +98,7 @@ struct SignIn: View {
                 
                 VStack{
                     HStack{
-                        Text("-OR Continue with-").font(.caption).foregroundStyle(.gray)
+                        Text("-OR Continue with-").font(.caption).foregroundStyle(.secondary)
                     }.frame(maxWidth: .infinity)
                     Spacer()
                     HStack{
@@ -109,7 +109,7 @@ struct SignIn: View {
                     Spacer(minLength: 28)
                     
                     HStack{
-                        Text("Create An Account").foregroundStyle(.gray).font(.system(size:12))
+                        Text("Create An Account").foregroundStyle(.secondary).font(.system(size:12))
                         NavigationLink{
                             SignUp(path: $path).navigationBarBackButtonHidden(true)
                         }

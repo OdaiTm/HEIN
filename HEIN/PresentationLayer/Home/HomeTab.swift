@@ -21,11 +21,11 @@ struct HomeTab: View {
             VStack(spacing: 16) {
                 ScrollView(.horizontal, showsIndicators: false) {
 
-                    HStack(spacing: 12) {
+                    HStack() {
 
                         ForEach(cats, id: \.name) { cat in
 
-                            VStack(spacing: 4) {
+                            VStack() {
 
                                 Image("Rectangle")
                                     .resizable()
@@ -35,20 +35,20 @@ struct HomeTab: View {
                                     .overlay {
                                         Circle()
                                             .stroke(
-                                                Color(red: 0.871, green: 0.859, blue: 0.859).opacity(0.5),
+                                                Color(uiColor: .separator).opacity(0.5),
                                                 lineWidth: 1
                                             )
                                     }
                                 Text(cat.name)
                                     .font(.system(size: 12, weight: .medium))
-                                    .foregroundStyle(Color(red: 0.20, green: 0.20, blue: 0.20))
+                                    .foregroundStyle(.primary)
                                     .lineLimit(1)
                             }
-                            .frame(width: 65, height: 80)
+                            .frame(width: 65, height: 80).animation(.bouncy)
                         }
                     }
                     
-                }
+                }.contentMargins(.horizontal,16)
                 .frame(height: 100)
                 .task {
                     do {
@@ -104,7 +104,7 @@ struct HomeTab: View {
                             .padding(16)
                             .frame(maxWidth: .infinity, alignment: .leading)
                         }
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                        .clipShape(RoundedRectangle(cornerRadius: 12)).padding(.horizontal, 16)
                     HStack(spacing: 7) {
 
                         Circle()
@@ -163,10 +163,10 @@ struct HomeTab: View {
 
                             ProductCard(product: prod)
                                 .frame(width: 170, height: 241)
-                                .background(.white)
+                                .background(Color(uiColor: .secondarySystemBackground))
                                 .clipShape(RoundedRectangle(cornerRadius: 10))
                                 .shadow(
-                                    color: .black.opacity(0.06),
+                                    color: .primary.opacity(0.06),
                                     radius: 6,
                                     y: 3
                                 )
@@ -187,7 +187,7 @@ struct HomeTab: View {
                 }
 
             }
-            .padding(.horizontal, 16)
+//            .padding(.horizontal, 16)
             .padding(.top, 16)
             
             HStack{
@@ -205,9 +205,9 @@ struct HomeTab: View {
                 VStack(alignment: .leading, spacing: 8) {
 
                     Text("Flat and Heels")
-                        .font(.system(size: 18, weight: .bold))
+                        .font(.system(size: 18, weight: .bold)).foregroundStyle(.black)
 
-                    Text("Stand a chance to get rewarded")
+                    Text("Stand a chance to get rewarded").foregroundStyle(.black)
                         .font(.system(size: 12))
 
                     Button {
@@ -224,7 +224,7 @@ struct HomeTab: View {
                         .clipShape(RoundedRectangle(cornerRadius: 6))
                     }
                 }
-                .foregroundStyle(.black)
+                .foregroundStyle(.primary)
                 .frame(width: 163, height: 172, alignment: .leading)
                 .padding(.trailing, 16)
             }
@@ -273,10 +273,10 @@ struct HomeTab: View {
 
                         ProductCard(product: prod)
                             .frame(width: 170, height: 241)
-                            .background(.white)
+                            .background(Color(uiColor: .secondarySystemBackground))
                             .clipShape(RoundedRectangle(cornerRadius: 10))
                             .shadow(
-                                color: .black.opacity(0.06),
+                                color: .primary.opacity(0.06),
                                 radius: 6,
                                 y: 3
                             )
@@ -329,7 +329,7 @@ struct HomeTab: View {
 
             
             
-                       }
+                       }.background(Color(uiColor: .systemBackground))
     }
 }
 
