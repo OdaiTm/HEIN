@@ -11,6 +11,7 @@ struct Profile: View {
     @EnvironmentObject var di: Di
     @State var email: String = ""
     @State var password: String = ""
+    @Binding var path: NavigationPath
     var body: some View {
         ScrollView{
 
@@ -115,7 +116,7 @@ struct Profile: View {
             
             
             NavigationLink{
-                Home().navigationBarBackButtonHidden(true)
+                Home(path: $path).navigationBarBackButtonHidden(true)
             }label: {
                 Text("Save").foregroundStyle(.windowBackground).font(.system(size: 16)).frame(width: 327, height: 52,alignment: .center).background(.red).clipShape(RoundedRectangle(cornerRadius: 8))
             }.frame(maxWidth: .infinity).padding(.top, 34)
@@ -135,5 +136,5 @@ struct Profile: View {
 }
 
 #Preview {
-    Profile()
+//    Profile()
 }

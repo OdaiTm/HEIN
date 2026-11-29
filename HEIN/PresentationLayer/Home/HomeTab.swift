@@ -25,7 +25,7 @@ struct HomeTab: View {
 
                         ForEach(cats, id: \.name) { cat in
                             NavigationLink{
-                                CategoryView(slug: cat.slug, limit: 1000, skip: 0)
+                                CategoryView(slug: cat.slug, limit: 1000, skip: 0).navigationTitle(cat.name)
                             }
                             label:{
 
@@ -336,7 +336,10 @@ struct HomeTab: View {
 
             
             
-                       }.background(Color(uiColor: .systemBackground))
+                      
+            Wishlist(search: $search).padding(.top,16)
+        
+        }.background(Color(uiColor: .systemBackground))
     }
 }
 

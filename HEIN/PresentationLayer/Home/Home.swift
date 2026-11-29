@@ -10,18 +10,20 @@ import SwiftUI
 struct Home: View {
 
     @EnvironmentObject var di: Di
-
+    @State var isSideBarShown: Bool = false
     @State var search: String = ""
     @State var cats: [ProductCategory] = []
     @State var products: [Product] = []
     @State var products1: [Product] = []
     @State var bottomBarState: bottomBarStates = .home
+    @Binding var path: NavigationPath
     var body: some View {
 
         VStack(spacing: 0) {
             HStack {
-
+               
                 Button {
+                    isSideBarShown.toggle()
                 } label: {
                     Image(systemName: "line.3.horizontal")
                         .font(.system(size: 20))
@@ -38,7 +40,7 @@ struct Home: View {
                 Spacer()
 
                 NavigationLink{
-                    Profile()
+                    Profile(path: $path)
                 }
                 label:{
                     AsyncImage(url: URL(string: di.user.image)) { image in
@@ -60,83 +62,85 @@ struct Home: View {
             .frame(height: 56)
 
             Spacer(minLength: 16)
-            HStack {
+            if bottomBarState != .settings{
+                HStack {
 
-                Image(systemName: "magnifyingglass")
-                    .foregroundStyle(.secondary)
+                    Image(systemName: "magnifyingglass")
+                        .foregroundStyle(.secondary)
 
-                TextField("Search any Product..", text: $search)
-                    .font(.system(size: 14))
+                    TextField("Search any Product..", text: $search)
+                        .font(.system(size: 14))
 
-                Image(systemName: "microphone")
-                    .foregroundStyle(.secondary)
+                    Image(systemName: "microphone")
+                        .foregroundStyle(.secondary)
 
-            }
-            .padding(.horizontal, 12)
-            .frame(width: 343, height: 44)
-            .background(Color(uiColor: .secondarySystemBackground))
-            .clipShape(RoundedRectangle(cornerRadius: 10))
-            .overlay {
-                RoundedRectangle(cornerRadius: 10)
-                    .stroke(
-                        Color(red: 0.871, green: 0.859, blue: 0.859).opacity(0.5),
-                        lineWidth: 1
-                    )
-            }
-            .shadow(color: .primary.opacity(0.03), radius: 5, y: 2)
+                }
+                .padding(.horizontal, 12)
+                .frame(width: 343, height: 44)
+                .background(Color(uiColor: .secondarySystemBackground))
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 10)
+                        .stroke(
+                            Color(red: 0.871, green: 0.859, blue: 0.859).opacity(0.5),
+                            lineWidth: 1
+                        )
+                }
+                .shadow(color: .primary.opacity(0.03), radius: 5, y: 2)
 
-            Spacer(minLength: 16)
-            HStack {
+                Spacer(minLength: 16)
+                HStack {
 
-                Text("All Featured")
-                    .font(.system(size: 18, weight: .bold))
-                    .foregroundStyle(.primary)
-
-                Spacer()
-
-                HStack(spacing: 12) {
-
-                    Button {
-                    } label: {
-                        HStack(spacing: 5) {
-                            Text("Sort").foregroundStyle(.primary)
-                            Image(systemName: "arrow.up.arrow.down")
-                        }
-                        .font(.system(size: 12))
+                    Text("All Featured")
+                        .font(.system(size: 18, weight: .bold))
                         .foregroundStyle(.primary)
-                        .padding(8)
-                        .background(Color(uiColor: .secondarySystemBackground))
-                        .clipShape(RoundedRectangle(cornerRadius: 6))
-                    }
 
-                    Button {
-                    } label: {
-                        HStack(spacing: 5) {
-                            Text("Filter").foregroundStyle(.primary)
-                            Image(systemName: "slider.horizontal.3")
+                    Spacer()
+
+                    HStack(spacing: 12) {
+
+                        Button {
+                        } label: {
+                            HStack(spacing: 5) {
+                                Text("Sort").foregroundStyle(.primary)
+                                Image(systemName: "arrow.up.arrow.down")
+                            }
+                            .font(.system(size: 12))
+                            .foregroundStyle(.primary)
+                            .padding(8)
+                            .background(Color(uiColor: .secondarySystemBackground))
+                            .clipShape(RoundedRectangle(cornerRadius: 6))
                         }
-                        .font(.system(size: 12))
-                        .foregroundStyle(.primary)
-                        .padding(8)
-                        .background(Color(uiColor: .secondarySystemBackground))
-                        .clipShape(RoundedRectangle(cornerRadius: 6))
+
+                        Button {
+                        } label: {
+                            HStack(spacing: 5) {
+                                Text("Filter").foregroundStyle(.primary)
+                                Image(systemName: "slider.horizontal.3")
+                            }
+                            .font(.system(size: 12))
+                            .foregroundStyle(.primary)
+                            .padding(8)
+                            .background(Color(uiColor: .secondarySystemBackground))
+                            .clipShape(RoundedRectangle(cornerRadius: 6))
+                        }
                     }
                 }
+                .padding(.horizontal, 16)
+                .frame(height: 40)
             }
-            .padding(.horizontal, 16)
-            .frame(height: 40)
             
             switch bottomBarState {
             case .home:
                 HomeTab().navigationBarBackButtonHidden(true)
             case .wishlist:
-                Wishlist().navigationBarBackButtonHidden(true)
+                Wishlist(search: $search).navigationBarBackButtonHidden(true)
             case .store:
-                HomeTab().navigationBarBackButtonHidden(true)
+                Wishlist(search: $search).navigationBarBackButtonHidden(true)
             case .search:
-                HomeTab().navigationBarBackButtonHidden(true)
+                Wishlist(search: $search).navigationBarBackButtonHidden(true)
             case .settings:
-                HomeTab().navigationBarBackButtonHidden(true)
+                Profile(path:$path ).navigationBarBackButtonHidden(true)
             }
             
             HStack {
@@ -191,7 +195,39 @@ struct Home: View {
             
         }
         .background(Color(uiColor: .systemBackground))
-        .frame(maxWidth: .infinity)
+        .frame(maxWidth: .infinity).sheet(isPresented: $isSideBarShown ){
+            VStack(alignment: .leading){
+                HStack(alignment: .center){
+                    AsyncImage(url: URL(string: di.user.image)).frame(width: 103, height: 98).clipShape(RoundedRectangle(cornerRadius: 100))
+                }.frame(maxWidth: .infinity).padding(.top,31)
+                
+                Text("Personal Details").foregroundStyle(.primary).bold().font(.system(size:16)).padding(.top,28).padding(.horizontal,16)
+                Text("Email Address").foregroundStyle(.primary).font(.system(size:12)).padding(.top,20).padding(.horizontal,16)
+                
+                Button{
+                        do{
+                            try di.userUseCase.logout()
+                            path = NavigationPath()
+                             path.append("SignIn")
+                        }catch{
+                            
+                        }
+                    
+                }
+                label: {
+                    HStack {
+                        Text("Sign out")
+                            .foregroundStyle(.white).bold().font(.system(size: 20))
+                    }
+                    .frame(width: 317, height: 55)
+                    .background(Color(red: 248/255, green: 55/255, blue: 88/255)).clipShape(RoundedRectangle(cornerRadius: 10)).overlay{
+                        RoundedRectangle(cornerRadius: 10).stroke(Color(red: 248/255, green: 55/255, blue: 88/255))
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+                
+            }.presentationDetents([.medium])
+        }
     }
     
     
@@ -210,6 +246,6 @@ struct Home: View {
 
 #Preview {
 //    var path: NavigationPath?
-    Home()
+//    Home()
     
 }

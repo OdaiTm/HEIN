@@ -26,7 +26,7 @@ struct HEINApp: App {
                             SignUp(path: $path).navigationBarBackButtonHidden(true)
 
                         case "Home":
-                            Home().navigationBarBackButtonHidden(true)
+                            Home(path: $path).navigationBarBackButtonHidden(true)
 
                         default:
                             SignIn(path: $path).navigationBarBackButtonHidden(true)

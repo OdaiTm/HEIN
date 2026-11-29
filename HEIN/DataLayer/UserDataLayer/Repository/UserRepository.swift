@@ -50,6 +50,11 @@ class UserRepository: UserRepositoryProtocol {
                 accessToken: accsessToken
             )
 
+           
+            guard let id = u.id
+                    else {
+                throw NetworkError.notFound
+            }
             return User(
                 id: u.id!,
                 username: u.username!,
