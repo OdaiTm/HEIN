@@ -43,12 +43,11 @@ struct HomeTab: View {
                                                     lineWidth: 1
                                                 )
                                         }
-                                    Text(cat.name)
+                                    Text(cat.name).foregroundStyle(Color(UIColor(.primary)))
                                         .font(.system(size: 12, weight: .medium))
-                                        .foregroundStyle(.primary)
                                         .lineLimit(1)
                                 }
-                                .frame(width: 65, height: 80).animation(.bouncy)
+                                .frame(width: 65, height: 80)
 }
                                 
                             

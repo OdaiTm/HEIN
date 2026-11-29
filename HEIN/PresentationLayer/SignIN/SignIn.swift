@@ -114,7 +114,7 @@ struct SignIn: View {
                             SignUp(path: $path).navigationBarBackButtonHidden(true)
                         }
                         label: {
-                            Text("Sign Up").underline(true,color: Color(red: 248/255, green: 55/255, blue: 88/255)).foregroundStyle(Color(red: 248/255, green: 55/255, blue: 88/255))
+                            Text("Sign Up").underline(true,color: Color(red: 248/255, green: 55/255, blue: 88/255)).foregroundStyle(Color(red: 248/255, green: 55/255, blue: 88/255)).font(.system(size:12))
                         }
                         
                     }.frame(maxWidth: .infinity)

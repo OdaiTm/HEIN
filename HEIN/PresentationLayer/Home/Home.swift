@@ -27,7 +27,7 @@ struct Home: View {
                 } label: {
                     Image(systemName: "line.3.horizontal")
                         .font(.system(size: 20))
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(Color(UIColor(.primary)))
                 }
 
                 Spacer()
@@ -102,8 +102,8 @@ struct Home: View {
                         Button {
                         } label: {
                             HStack(spacing: 5) {
-                                Text("Sort").foregroundStyle(.primary)
-                                Image(systemName: "arrow.up.arrow.down")
+                                Text("Sort").foregroundStyle(Color(UIColor(.primary)))
+                                Image(systemName: "arrow.up.arrow.down").foregroundStyle(Color(UIColor(.primary)))
                             }
                             .font(.system(size: 12))
                             .foregroundStyle(.primary)
@@ -115,8 +115,8 @@ struct Home: View {
                         Button {
                         } label: {
                             HStack(spacing: 5) {
-                                Text("Filter").foregroundStyle(.primary)
-                                Image(systemName: "slider.horizontal.3")
+                                Text("Filter").foregroundStyle(Color(UIColor(.primary)))
+                                Image(systemName: "slider.horizontal.3").foregroundStyle(Color(UIColor(.primary)))
                             }
                             .font(.system(size: 12))
                             .foregroundStyle(.primary)
@@ -151,9 +151,9 @@ struct Home: View {
                         Image(systemName: "house")
                         Text("Home")
                     }
-                }.frame(width: 53 , height: 56)
+                }.frame(width: 53 , height: 56).foregroundStyle(bottomBarState == .home ? .red : .primary )
 
-                Spacer()
+                Spacer(minLength: 16)
 
                 Button {
                     bottomBarState = .wishlist
@@ -162,7 +162,7 @@ struct Home: View {
                         Image(systemName: "heart")
                         Text("Wishlist")
                     }
-                }.frame(width: 53 , height: 56)
+                }.frame(width: 53 , height: 56).foregroundStyle(bottomBarState == .wishlist ? .red : .primary )
 
             
                 Spacer()
@@ -174,9 +174,9 @@ struct Home: View {
                         Image(systemName: "magnifyingglass")
                         Text("Search")
                     }
-                }.frame(width: 53 , height: 56)
+                }.frame(width: 53 , height: 56).foregroundStyle(bottomBarState == .search ? .red : .primary )
 
-                Spacer()
+                Spacer(minLength: 16)
 
                 Button {
                     bottomBarState = .settings
@@ -185,13 +185,25 @@ struct Home: View {
                         Image(systemName: "gearshape")
                         Text("Settings")
                     }
-                }.frame(width: 53 , height: 56)
+                }.frame(width: 53 , height: 56).foregroundStyle(bottomBarState == .settings ? .red : .primary )
             }
             .font(.system(size: 12, weight: .medium))
             .foregroundStyle(.secondary)
             .buttonStyle(.plain)
             .padding(.horizontal, 12)
-            .padding(.top, 16)
+            .padding(.top, 16).overlay(alignment: .centerFirstTextBaseline){
+                
+                
+                Button {
+                    bottomBarState = .store
+                } label: {
+                 
+                    Image(systemName: "cart").frame(width: 53 , height: 56,alignment: .center).background(bottomBarState == .store ? Color(red: 248/255, green: 55/255, blue: 88/255): Color(uiColor: .systemBackground) ).clipShape(Circle()).offset(x: 0, y: -15).shadow(radius: 10)
+                    
+                }.foregroundStyle(bottomBarState == .store ? .white : .primary)
+
+              
+            }
             
         }
         .background(Color(uiColor: .systemBackground))
@@ -201,8 +213,7 @@ struct Home: View {
                     AsyncImage(url: URL(string: di.user.image)).frame(width: 103, height: 98).clipShape(RoundedRectangle(cornerRadius: 100))
                 }.frame(maxWidth: .infinity).padding(.top,31)
                 
-                Text("Personal Details").foregroundStyle(.primary).bold().font(.system(size:16)).padding(.top,28).padding(.horizontal,16)
-                Text("Email Address").foregroundStyle(.primary).font(.system(size:12)).padding(.top,20).padding(.horizontal,16)
+             Spacer()
                 
                 Button{
                         do{

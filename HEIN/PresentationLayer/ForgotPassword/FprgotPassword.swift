@@ -18,7 +18,7 @@ struct FprgotPassword: View {
                 
                 Spacer(minLength: 63)
                 Text("Forgot\nPassword?")
-                    .foregroundStyle(.black)
+                    .foregroundStyle(.primary)
                     .font(.system(size: 36))
                     .bold()
                     .lineLimit(2)
@@ -34,7 +34,7 @@ struct FprgotPassword: View {
                 
             .padding()
             .frame(width: 317, height: 55)
-            .background(Color(red: 243/255, green: 243/255, blue: 243/255))
+            .background(Color(uiColor: .secondarySystemBackground))
             .clipShape(RoundedRectangle(cornerRadius: 10))
             .overlay{
                 
@@ -42,7 +42,7 @@ struct FprgotPassword: View {
                 }.frame(maxWidth: .infinity)
                 Spacer(minLength: 19)
                 HStack{
-                    Text("* We will send you a message to set or reset your new password").font(.system(size: 14)).foregroundStyle(.gray)
+                    Text("* We will send you a message to set or reset your new password").font(.system(size: 14)).foregroundStyle(Color(uiColor: .secondarySystemBackground))
                 }.frame(width: 282, height: 48).padding(.leading,32)
                 Spacer(minLength: 38)
                 Button {

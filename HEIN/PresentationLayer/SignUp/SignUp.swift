@@ -111,12 +111,12 @@ struct SignUp: View {
                     Spacer(minLength: 28)
                     
                     HStack{
-                        Text("I Already Have an Acount").foregroundStyle(.secondary).font(.system(size:12))
+                        Text("I Already Have an Acount").foregroundStyle(.secondary).font(.system(size:12)).padding(.trailing,5)
                         NavigationLink{
                             SignIn(path: $path).navigationBarBackButtonHidden(true)
                         }
                         label: {
-                            Text("Login").underline(true,color: Color(red: 248/255, green: 55/255, blue: 88/255)).foregroundStyle(Color(red: 248/255, green: 55/255, blue: 88/255))
+                            Text("Login").underline(true,color: Color(red: 248/255, green: 55/255, blue: 88/255)).foregroundStyle(Color(red: 248/255, green: 55/255, blue: 88/255)).font(.system(size:12))
                         }
                         
                     }.frame(maxWidth: .infinity)
